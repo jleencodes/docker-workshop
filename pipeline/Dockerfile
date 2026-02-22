@@ -9,7 +9,6 @@
 #ENTRYPOINT ["bash"]
 #ENTRYPOINT ["python", "pipeline.py"]
 
-
 FROM python:3.13.11-slim
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/
 WORKDIR /code
@@ -21,13 +20,15 @@ RUN uv sync --locked
 COPY pipeline.py .
 ENTRYPOINT ["python", "pipeline.py"]
 
-docker run -it --rm \
--e POSTGRES_USER="root" \
--e POSTGRES_PASSWORD="root" \
--e POSTGRES_DB="ny_taxi" \
--v ny_taxi_postgres_data:/var/lib/postgresql \
--p 5432:5432 \
-postgres:18
 
-# not to connect to the db from the local machine
-uv run pgcli -h localhost -p 5432 -u root -d ny_taxi
+# to create a postgres container
+#docker run -it --rm \
+#-e POSTGRES_USER="root" \
+#-e POSTGRES_PASSWORD="root" \
+#-e POSTGRES_DB="ny_taxi" \ 
+#-v ny_taxi_postgres_data:/var/lib/postgresql \
+#-p 5432:5432 \
+#postgres:18
+
+# to conect to the database
+# pgcli -h localhosr -p 5432 -u root -d ny_taxi 
